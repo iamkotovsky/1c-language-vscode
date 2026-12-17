@@ -1,41 +1,31 @@
-# 1C:Enterprise Language (BSL) for VS Code
+# 1C:Enterprise (BSL) syntax highlighting
 
-Syntax highlighting for the 1C:Enterprise built-in language (`.bsl`) and OneScript (`.os`).
+A lightweight VS Code extension that highlights the 1C:Enterprise built-in
+language (`.bsl`) and OneScript (`.os`). It contains only a grammar and a
+language configuration: no language server, no runtime code.
 
-## Features
+Highlights Russian and English keywords, directives (`&НаСервере`),
+preprocessor (`#Область`, `#Если`), multi-line strings, dates, and global
+functions. Also provides comment toggling, region folding, and auto-indent.
 
-- Russian and English keywords, case-insensitive
-- Procedures/functions with parameters, `Знач`/`Val`, `Экспорт`/`Export`, `Асинх`/`Ждать`
-- Compilation directives and annotations (`&НаСервере`, `&Перед("...")`, …)
-- Preprocessor: `#Область`/`#Region`, `#Если … Тогда`, `#Вставка`/`#Удаление`, `#Использовать`
-- Multi-line strings with `|` continuation, `""` escapes, date literals `'20240101'`
-- Global context functions and manager objects (`Справочники`, `Метаданные`, …)
-- Comment toggling, bracket/quote auto-closing, region folding, auto-indent
+## Install
+
+```sh
+npx @vscode/vsce package   # or `ext-package` in the devenv shell
+code --install-extension 1c-language-*.vsix
+```
+
+> Don't install it alongside another 1C extension that uses the `bsl`
+> language id: they will conflict.
 
 ## Development
 
-Enter the devenv shell, then:
+In the devenv shell:
 
-| Command | What it does |
-| --- | --- |
-| `ext-dev [files...]` | Opens VS Code (isolated profile) with the extension loaded from this folder |
-| `npm test` / `devenv test` | Runs grammar tests in `test/*.bsl` |
-| `ext-package` | Builds a `.vsix` |
+- `ext-dev` opens VS Code with the extension loaded from this folder
+- `npm test` runs the grammar tests in `test/`
+- `ext-package` builds the `.vsix`
 
-After editing the grammar, run **Developer: Reload Window** in the dev VS Code
-instance to pick up changes. **Developer: Inspect Editor Tokens and Scopes**
-shows the scopes under the cursor.
+## License
 
-### Grammar tests
-
-Tests use [vscode-tmgrammar-test](https://github.com/PanAeon/vscode-tmgrammar-test):
-a `// ^^^ scope` line asserts the scopes of the characters above the carets on
-the previous source line (`// <--` anchors at column 0). Use spaces, not tabs,
-in test files—each tab counts as one column.
-
-## Layout
-
-- `syntaxes/bsl.tmLanguage.json` — TextMate grammar
-- `language-configuration.json` — comments, brackets, folding, indentation
-- `test/` — grammar tests
-- `examples/` — sample code for manual checking
+[MIT](LICENSE)
