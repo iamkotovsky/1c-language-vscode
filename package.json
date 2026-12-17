@@ -1,0 +1,56 @@
+{
+  "name": "1c-language",
+  "displayName": "1C:Enterprise Language (BSL)",
+  "description": "Syntax highlighting for the 1C:Enterprise built-in language (BSL) and OneScript",
+  "version": "0.0.1",
+  "publisher": "local-dev",
+  "private": true,
+  "files": [
+    "syntaxes/**",
+    "language-configuration.json",
+    "README.md"
+  ],
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "1c",
+    "1с",
+    "bsl",
+    "onescript"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "bsl",
+        "aliases": [
+          "1C:Enterprise",
+          "1С:Предприятие",
+          "bsl"
+        ],
+        "extensions": [
+          ".bsl",
+          ".os"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "bsl",
+        "scopeName": "source.bsl",
+        "path": "./syntaxes/bsl.tmLanguage.json"
+      }
+    ]
+  },
+  "scripts": {
+    "test": "vscode-tmgrammar-test 'test/**/*.bsl'",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "vscode-tmgrammar-test": "^0.1.3"
+  }
+}

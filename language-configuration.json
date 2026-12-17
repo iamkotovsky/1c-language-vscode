@@ -1,0 +1,44 @@
+{
+  "comments": {
+    "lineComment": "//"
+  },
+  "brackets": [
+    ["(", ")"],
+    ["[", "]"]
+  ],
+  "autoClosingPairs": [
+    { "open": "(", "close": ")" },
+    { "open": "[", "close": "]" },
+    { "open": "\"", "close": "\"", "notIn": ["string", "comment"] },
+    { "open": "'", "close": "'", "notIn": ["string", "comment"] }
+  ],
+  "surroundingPairs": [
+    ["(", ")"],
+    ["[", "]"],
+    ["\"", "\""],
+    ["'", "'"]
+  ],
+  "wordPattern": "(-?\\d*\\.\\d+)|([A-Za-zА-Яа-яЁё_][A-Za-zА-Яа-яЁё0-9_]*)",
+  "folding": {
+    "markers": {
+      "start": { "pattern": "^\\s*#(Область|Region)(\\s|$)", "flags": "i" },
+      "end": { "pattern": "^\\s*#(КонецОбласти|EndRegion)(\\s|$)", "flags": "i" }
+    }
+  },
+  "indentationRules": {
+    "increaseIndentPattern": {
+      "pattern": "^\\s*((Асинх|Async)\\s+)?(Процедура|Функция|Procedure|Function|Если|If|ИначеЕсли|ElsIf|Иначе|Else|Для|For|Пока|While|Попытка|Try|Исключение|Except)([^A-Za-zА-Яа-яЁё0-9_]|$)",
+      "flags": "i"
+    },
+    "decreaseIndentPattern": {
+      "pattern": "^\\s*(КонецПроцедуры|КонецФункции|EndProcedure|EndFunction|КонецЕсли|EndIf|ИначеЕсли|ElsIf|Иначе|Else|КонецЦикла|EndDo|Исключение|Except|КонецПопытки|EndTry)([^A-Za-zА-Яа-яЁё0-9_]|$)",
+      "flags": "i"
+    }
+  },
+  "onEnterRules": [
+    {
+      "beforeText": "^\\s*\\|([^\"]|\"\")*$",
+      "action": { "indent": "none", "appendText": "|" }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+.devenv*
+devenv.local.nix
+node_modules/
+*.vsix
+big_sample.bsl

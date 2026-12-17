@@ -1,0 +1,391 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "1C:Enterprise",
+  "scopeName": "source.bsl",
+  "fileTypes": [
+    "bsl",
+    "os"
+  ],
+  "patterns": [
+    {
+      "include": "#statements"
+    }
+  ],
+  "repository": {
+    "statements": {
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "include": "#preprocessor"
+        },
+        {
+          "include": "#annotation"
+        },
+        {
+          "include": "#method-declaration"
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#date"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "include": "#constant"
+        },
+        {
+          "include": "#label"
+        },
+        {
+          "include": "#new-expression"
+        },
+        {
+          "include": "#keyword"
+        },
+        {
+          "include": "#global-object"
+        },
+        {
+          "include": "#function-call"
+        },
+        {
+          "include": "#operator"
+        },
+        {
+          "include": "#punctuation"
+        }
+      ]
+    },
+    "comment": {
+      "match": "(//).*$",
+      "name": "comment.line.double-slash.bsl",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.comment.bsl"
+        }
+      }
+    },
+    "preprocessor": {
+      "patterns": [
+        {
+          "match": "(?i)^\\s*(#(?:Область|Region))(?![\\p{L}\\p{N}_])(?:\\s+([\\p{L}_][\\p{L}\\p{N}_]*))?",
+          "captures": {
+            "1": {
+              "name": "keyword.control.directive.region.bsl"
+            },
+            "2": {
+              "name": "entity.name.section.region.bsl"
+            }
+          }
+        },
+        {
+          "name": "meta.preprocessor.conditional.bsl",
+          "begin": "(?i)^\\s*(#(?:Если|ИначеЕсли|If|ElsIf))(?![\\p{L}\\p{N}_])",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.control.directive.conditional.bsl"
+            }
+          },
+          "end": "$",
+          "patterns": [
+            {
+              "match": "(//).*$",
+              "name": "comment.line.double-slash.bsl",
+              "captures": {
+                "1": {
+                  "name": "punctuation.definition.comment.bsl"
+                }
+              }
+            },
+            {
+              "match": "(?i)(?<![\\p{L}\\p{N}_])(?:Тогда|Then)(?![\\p{L}\\p{N}_])",
+              "name": "keyword.control.directive.conditional.bsl"
+            },
+            {
+              "match": "(?i)(?<![\\p{L}\\p{N}_])(?:И|ИЛИ|НЕ|AND|OR|NOT)(?![\\p{L}\\p{N}_])",
+              "name": "keyword.operator.logical.bsl"
+            },
+            {
+              "match": "(?i)(?<![\\p{L}\\p{N}_])(?:Клиент|Сервер|НаКлиенте|НаСервере|ТолстыйКлиентОбычноеПриложение|ТолстыйКлиентУправляемоеПриложение|ВнешнееСоединение|ТонкийКлиент|ВебКлиент|МобильноеПриложениеКлиент|МобильноеПриложениеСервер|МобильныйКлиент|МобильныйАвтономныйСервер|Client|Server|AtClient|AtServer|ThickClientOrdinaryApplication|ThickClientManagedApplication|ExternalConnection|ThinClient|WebClient|MobileAppClient|MobileAppServer|MobileClient|MobileStandaloneServer)(?![\\p{L}\\p{N}_])",
+              "name": "constant.language.preprocessor.bsl"
+            }
+          ]
+        },
+        {
+          "match": "(?i)^\\s*(#(?:Использовать|Use))(?![\\p{L}\\p{N}_])\\s*(.*)$",
+          "captures": {
+            "1": {
+              "name": "keyword.control.directive.import.bsl"
+            },
+            "2": {
+              "name": "string.unquoted.module.bsl"
+            }
+          }
+        },
+        {
+          "match": "(?i)^\\s*(#(?:КонецОбласти|EndRegion|Иначе|Else|КонецЕсли|EndIf|Вставка|Insert|КонецВставки|EndInsert|Удаление|Delete|КонецУдаления|EndDelete))(?![\\p{L}\\p{N}_])",
+          "captures": {
+            "1": {
+              "name": "keyword.control.directive.bsl"
+            }
+          }
+        }
+      ]
+    },
+    "annotation": {
+      "match": "(&)([\\p{L}_][\\p{L}\\p{N}_]*)",
+      "name": "meta.annotation.bsl",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.annotation.bsl"
+        },
+        "2": {
+          "name": "storage.modifier.annotation.bsl"
+        }
+      }
+    },
+    "method-declaration": {
+      "name": "meta.function.bsl",
+      "begin": "(?i)(?<![\\p{L}\\p{N}_])(?:(Асинх|Async)\\s+)?(Процедура|Функция|Procedure|Function)\\s+([\\p{L}_][\\p{L}\\p{N}_]*)\\s*(\\()",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.modifier.async.bsl"
+        },
+        "2": {
+          "name": "storage.type.function.bsl"
+        },
+        "3": {
+          "name": "entity.name.function.bsl"
+        },
+        "4": {
+          "name": "punctuation.definition.parameters.begin.bsl"
+        }
+      },
+      "end": "(?i)(\\))(?:\\s*(Экспорт|Export)(?![\\p{L}\\p{N}_]))?",
+      "endCaptures": {
+        "1": {
+          "name": "punctuation.definition.parameters.end.bsl"
+        },
+        "2": {
+          "name": "storage.modifier.export.bsl"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#comment"
+        },
+        {
+          "match": "(?i)(?<![\\p{L}\\p{N}_])(?:Знач|Val)(?![\\p{L}\\p{N}_])",
+          "name": "storage.modifier.val.bsl"
+        },
+        {
+          "include": "#string"
+        },
+        {
+          "include": "#date"
+        },
+        {
+          "include": "#number"
+        },
+        {
+          "include": "#constant"
+        },
+        {
+          "match": "[\\p{L}_][\\p{L}\\p{N}_]*",
+          "name": "variable.parameter.bsl"
+        },
+        {
+          "match": "=",
+          "name": "keyword.operator.assignment.bsl"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.parameter.bsl"
+        },
+        {
+          "match": "-",
+          "name": "keyword.operator.arithmetic.bsl"
+        }
+      ]
+    },
+    "string": {
+      "name": "string.quoted.double.bsl",
+      "begin": "\"",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.bsl"
+        }
+      },
+      "end": "\"(?!\")|^(?!\\s*(?:\\||//|$))",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.bsl"
+        }
+      },
+      "patterns": [
+        {
+          "match": "\"\"",
+          "name": "constant.character.escape.quote.bsl"
+        },
+        {
+          "match": "^\\s*(\\|)",
+          "captures": {
+            "1": {
+              "name": "punctuation.separator.continuation.line.bsl"
+            }
+          }
+        },
+        {
+          "match": "^\\s*((//).*)$",
+          "captures": {
+            "1": {
+              "name": "comment.line.double-slash.bsl"
+            },
+            "2": {
+              "name": "punctuation.definition.comment.bsl"
+            }
+          }
+        }
+      ]
+    },
+    "date": {
+      "match": "'[^'\\n]*'",
+      "name": "constant.other.date.bsl"
+    },
+    "number": {
+      "match": "(?<![\\p{L}\\p{N}_])[0-9]+(?:\\.[0-9]+)?(?![\\p{L}\\p{N}_])",
+      "name": "constant.numeric.decimal.bsl"
+    },
+    "constant": {
+      "match": "(?i)(?<![\\p{L}\\p{N}_.])(?:Истина|Ложь|Неопределено|True|False|Undefined|NULL)(?![\\p{L}\\p{N}_])",
+      "name": "constant.language.bsl"
+    },
+    "label": {
+      "match": "(~)([\\p{L}_][\\p{L}\\p{N}_]*)(\\s*:)?",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.label.bsl"
+        },
+        "2": {
+          "name": "entity.name.label.bsl"
+        },
+        "3": {
+          "name": "punctuation.separator.label.bsl"
+        }
+      }
+    },
+    "new-expression": {
+      "match": "(?i)(?<![\\p{L}\\p{N}_.])(Новый|New)\\s+([\\p{L}_][\\p{L}\\p{N}_]*)",
+      "captures": {
+        "1": {
+          "name": "keyword.operator.new.bsl"
+        },
+        "2": {
+          "name": "entity.name.type.bsl"
+        }
+      }
+    },
+    "keyword": {
+      "patterns": [
+        {
+          "match": "(?i)(?<![\\p{L}\\p{N}_.])(?:Если|Тогда|ИначеЕсли|Иначе|КонецЕсли|Для|Каждого|Из|По|Цикл|КонецЦикла|Пока|Прервать|Продолжить|Возврат|Попытка|Исключение|КонецПопытки|ВызватьИсключение|Перейти|Ждать|If|Then|ElsIf|Else|EndIf|For|Each|In|To|Do|EndDo|While|Break|Continue|Return|Try|Except|EndTry|Raise|Goto|Await)(?![\\p{L}\\p{N}_])",
+          "name": "keyword.control.bsl"
+        },
+        {
+          "match": "(?i)(?<![\\p{L}\\p{N}_.])(?:Процедура|Функция|КонецПроцедуры|КонецФункции|Procedure|Function|EndProcedure|EndFunction)(?![\\p{L}\\p{N}_])",
+          "name": "storage.type.function.bsl"
+        },
+        {
+          "match": "(?i)(?<![\\p{L}\\p{N}_.])(?:Перем|Var)(?![\\p{L}\\p{N}_])",
+          "name": "storage.type.var.bsl"
+        },
+        {
+          "match": "(?i)(?<![\\p{L}\\p{N}_.])(?:Экспорт|Export|Знач|Val|Асинх|Async)(?![\\p{L}\\p{N}_])",
+          "name": "storage.modifier.bsl"
+        },
+        {
+          "match": "(?i)(?<![\\p{L}\\p{N}_.])(?:И|ИЛИ|НЕ|AND|OR|NOT)(?![\\p{L}\\p{N}_])",
+          "name": "keyword.operator.logical.bsl"
+        },
+        {
+          "match": "(?i)(?<![\\p{L}\\p{N}_.])(?:Новый|New)(?![\\p{L}\\p{N}_])",
+          "name": "keyword.operator.new.bsl"
+        },
+        {
+          "match": "(?i)(?<![\\p{L}\\p{N}_.])(?:Выполнить|Execute|ДобавитьОбработчик|AddHandler|УдалитьОбработчик|RemoveHandler)(?![\\p{L}\\p{N}_])",
+          "name": "keyword.other.bsl"
+        }
+      ]
+    },
+    "global-object": {
+      "patterns": [
+        {
+          "match": "(?i)(?<![\\p{L}\\p{N}_.])(?:Справочники|Catalogs|Документы|Documents|Перечисления|Enums|РегистрыСведений|InformationRegisters|РегистрыНакопления|AccumulationRegisters|РегистрыБухгалтерии|AccountingRegisters|РегистрыРасчета|CalculationRegisters|ПланыВидовХарактеристик|ChartsOfCharacteristicTypes|ПланыСчетов|ChartsOfAccounts|ПланыВидовРасчета|ChartsOfCalculationTypes|ПланыОбмена|ExchangePlans|БизнесПроцессы|BusinessProcesses|Задачи|Tasks|Обработки|DataProcessors|Отчеты|Reports|Константы|Constants|ЖурналыДокументов|DocumentJournals|Последовательности|Sequences|ПараметрыСеанса|SessionParameters|Метаданные|Metadata|ВнешниеОбработки|ExternalDataProcessors|ВнешниеОтчеты|ExternalReports|РегламентныеЗадания|ScheduledJobs|ФоновыеЗадания|BackgroundJobs|ПользователиИнформационнойБазы|InfoBaseUsers|БиблиотекаКартинок|PictureLib|БиблиотекаСтилей|StyleLib|ЦветаСтиля|StyleColors|ШрифтыСтиля|StyleFonts|ХранилищеОбщихНастроек|CommonSettingsStorage|ХранилищеСистемныхНастроек|SystemSettingsStorage|ХранилищеВариантовОтчетов|ReportsVariantsStorage|ХранилищеНастроекДанныхФорм|FormDataSettingsStorage)(?![\\p{L}\\p{N}_])",
+          "name": "support.class.bsl"
+        },
+        {
+          "match": "(?i)(?<![\\p{L}\\p{N}_.])(?:ЭтотОбъект|ThisObject|ЭтаФорма|ThisForm)(?![\\p{L}\\p{N}_])",
+          "name": "variable.language.bsl"
+        }
+      ]
+    },
+    "function-call": {
+      "patterns": [
+        {
+          "match": "(?i)(?<![\\p{L}\\p{N}_.])(?:Сообщить|Message|Строка|String|Число|Number|Дата|Date|Булево|Boolean|Тип|Type|ТипЗнч|TypeOf|СтрДлина|StrLen|СокрЛ|TrimL|СокрП|TrimR|СокрЛП|TrimAll|Лев|Left|Прав|Right|Сред|Mid|СтрНайти|StrFind|ВРег|Upper|НРег|Lower|ТРег|Title|Символ|Char|КодСимвола|CharCode|ПустаяСтрока|IsBlankString|СтрЗаменить|StrReplace|СтрЧислоСтрок|StrLineCount|СтрПолучитьСтроку|StrGetLine|СтрЧислоВхождений|StrOccurrenceCount|СтрСравнить|StrCompare|СтрНачинаетсяС|StrStartsWith|СтрЗаканчиваетсяНа|StrEndsWith|СтрРазделить|StrSplit|СтрСоединить|StrConcat|СтрШаблон|StrTemplate|Цел|Int|Окр|Round|ACos|ASin|ATan|Cos|Exp|Log|Log10|Pow|Sin|Sqrt|Tan|Год|Year|Месяц|Month|День|Day|Час|Hour|Минута|Minute|Секунда|Second|НачалоГода|BegOfYear|НачалоКвартала|BegOfQuarter|НачалоМесяца|BegOfMonth|НачалоНедели|BegOfWeek|НачалоДня|BegOfDay|НачалоЧаса|BegOfHour|НачалоМинуты|BegOfMinute|КонецГода|EndOfYear|КонецКвартала|EndOfQuarter|КонецМесяца|EndOfMonth|КонецНедели|EndOfWeek|КонецДня|EndOfDay|КонецЧаса|EndOfHour|КонецМинуты|EndOfMinute|НеделяГода|WeekOfYear|ДеньГода|DayOfYear|ДеньНедели|WeekDay|ТекущаяДата|CurrentDate|ТекущаяДатаСеанса|CurrentSessionDate|ДобавитьМесяц|AddMonth|Формат|Format|ЧислоПрописью|NumberInWords|НСтр|NStr|ПредставлениеПериода|PeriodPresentation|ЗначениеЗаполнено|ValueIsFilled|ЗначениеВСтрокуВнутр|ValueToStringInternal|ЗначениеИзСтрокиВнутр|ValueFromStringInternal|XMLСтрока|XMLString|XMLЗначение|XMLValue|XMLТип|XMLType|XMLТипЗнч|XMLTypeOf|ИнформацияОбОшибке|ErrorInfo|ОписаниеОшибки|ErrorDescription|ПодробноеПредставлениеОшибки|DetailErrorDescription|КраткоеПредставлениеОшибки|BriefErrorDescription|Вычислить|Eval|Мин|Min|Макс|Max|ПолучитьОбщийМакет|GetCommonTemplate|ПолучитьОбщуюФорму|GetCommonForm|ОткрытьФорму|OpenForm|ПолучитьФорму|GetForm|ПоказатьПредупреждение|ShowMessageBox|ПоказатьВопрос|ShowQueryBox|Предупреждение|DoMessageBox|Вопрос|DoQueryBox|Оповестить|Notify|ОбработкаПрерыванияПользователя|UserInterruptProcessing|НачатьТранзакцию|BeginTransaction|ЗафиксироватьТранзакцию|CommitTransaction|ОтменитьТранзакцию|RollbackTransaction|ТранзакцияАктивна|TransactionActive|ПоместитьВоВременноеХранилище|PutToTempStorage|ПолучитьИзВременногоХранилища|GetFromTempStorage|ЭтоАдресВременногоХранилища|IsTempStorageURL|УдалитьИзВременногоХранилища|DeleteFromTempStorage|ЗаписьЖурналаРегистрации|WriteLogEvent|ПредопределенноеЗначение|PredefinedValue|ПолучитьНавигационнуюСсылку|GetURL|ИмяПользователя|UserName|ПолноеИмяПользователя|UserFullName|Base64Строка|Base64String|Base64Значение|Base64Value|СтрокаСоединенияИнформационнойБазы|InfoBaseConnectionString|УстановитьПривилегированныйРежим|SetPrivilegedMode|ПривилегированныйРежим|PrivilegedMode|РольДоступна|IsInRole|ПравоДоступа|AccessRight)(?![\\p{L}\\p{N}_])(?=\\s*\\()",
+          "name": "support.function.bsl"
+        },
+        {
+          "match": "([\\p{L}_][\\p{L}\\p{N}_]*)(?=\\s*\\()",
+          "captures": {
+            "1": {
+              "name": "entity.name.function.bsl"
+            }
+          },
+          "name": "meta.function-call.bsl"
+        }
+      ]
+    },
+    "operator": {
+      "patterns": [
+        {
+          "match": "<>|<=|>=|<|>",
+          "name": "keyword.operator.comparison.bsl"
+        },
+        {
+          "match": "=",
+          "name": "keyword.operator.assignment.bsl"
+        },
+        {
+          "match": "[+\\-*/%]",
+          "name": "keyword.operator.arithmetic.bsl"
+        },
+        {
+          "match": "\\?(?=\\s*\\()",
+          "name": "keyword.operator.ternary.bsl"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "match": ";",
+          "name": "punctuation.terminator.statement.bsl"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.comma.bsl"
+        },
+        {
+          "match": "\\.",
+          "name": "punctuation.accessor.bsl"
+        }
+      ]
+    }
+  }
+}
