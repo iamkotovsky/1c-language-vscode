@@ -4,11 +4,13 @@
   "description": "Syntax highlighting for the 1C:Enterprise built-in language (BSL) and OneScript",
   "version": "0.0.1",
   "publisher": "local-dev",
+  "license": "MIT",
   "private": true,
   "files": [
     "syntaxes/**",
     "language-configuration.json",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "engines": {
     "vscode": "^1.80.0"
