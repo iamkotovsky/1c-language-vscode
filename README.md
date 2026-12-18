@@ -26,6 +26,17 @@ In the devenv shell:
 - `npm test` runs the grammar tests in `test/`
 - `ext-package` builds the `.vsix`
 
+## Releasing
+
+```sh
+npm version patch      # bumps package.json and creates the vX.Y.Z tag
+git push --follow-tags
+```
+
+The tag triggers a GitHub Release with the `.vsix` attached. It is also
+published to the VS Code Marketplace and Open VSX when the `VSCE_PAT` /
+`OVSX_PAT` repository secrets are set.
+
 ## License
 
 [MIT](LICENSE)
