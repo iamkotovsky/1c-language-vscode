@@ -6,7 +6,7 @@ on:
 
 permissions:
   contents: write # create the GitHub Release
-  id-token: write # trusted publishing (OIDC) to the Marketplace and Open VSX
+  id-token: write # trusted publishing (OIDC) to the VS Code Marketplace
 
 jobs:
   release:
@@ -42,20 +42,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "$GITHUB_REF_NAME" "$VSIX" --title "$GITHUB_REF_NAME" --generate-notes
 
-      # Store publishing is switched on with repository *variables* (not secrets):
-      # PUBLISH_MARKETPLACE=true / PUBLISH_OPENVSX=true, once the trusted
-      # publisher is configured on that store.
+      # Marketplace publishing is switched on with the repository variable
+      # PUBLISH_MARKETPLACE=true once the trusted publisher is configured.
       - name: Publish to VS Code Marketplace
         if: vars.PUBLISH_MARKETPLACE == 'true'
         run: npx vsce publish --packagePath "$VSIX" --oidc
-
-      - name: Publish to Open VSX
-        if: vars.PUBLISH_OPENVSX == 'true'
-        env:
-          # Only for the first trusted publish from a private repo; delete afterwards.
-          REGISTRATION_CODE: ${{ secrets.OVSX_REGISTRATION_CODE }}
-        run: |
-          if [ -n "$REGISTRATION_CODE" ]; then
-            export OVSX_REGISTRATION_CODE="$REGISTRATION_CODE"
-          fi
-          npx ovsx publish "$VSIX" --trusted-publishing
