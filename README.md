@@ -1,41 +1,36 @@
-# 1C:Enterprise (BSL) syntax highlighting
+# 1C:Enterprise (BSL) Syntax Highlighting
 
-A lightweight VS Code extension that highlights the 1C:Enterprise built-in
-language (`.bsl`) and OneScript (`.os`). It contains only a grammar and a
-language configuration: no language server, no runtime code.
+Lightweight syntax highlighting for the 1C:Enterprise built-in language
+(`.bsl`) and OneScript (`.os`).
 
-Highlights Russian and English keywords, directives (`&НаСервере`),
-preprocessor (`#Область`, `#Если`), multi-line strings, dates, and global
-functions. Also provides comment toggling, region folding, and auto-indent.
+The extension contains only a grammar and a language configuration: no
+language server, no Java, no background processes. It loads instantly and
+stays out of your way.
 
-## Install
+## Features
 
-```sh
-npx @vscode/vsce package   # or `ext-package` in the devenv shell
-code --install-extension 1c-language-*.vsix
-```
+- **Russian and English keywords**, case-insensitive: `Если`/`If`,
+  `Процедура`/`Procedure`, `Попытка`/`Try`, …
+- **Procedures and functions**: names, parameters, `Знач`, `Экспорт`,
+  `Асинх`/`Ждать`
+- **Compilation directives and annotations**: `&НаСервере`, `&НаКлиенте`,
+  `&Перед("…")`, `&ИзменениеИКонтроль("…")`
+- **Preprocessor**: `#Область`, `#Если … Тогда`, `#Вставка`, `#Удаление`,
+  `#Использовать`
+- **Multi-line strings** with `|` continuation lines, `""` escapes and
+  comments between lines
+- **Literals**: numbers, dates (`'20240101'`), `Истина`, `Ложь`,
+  `Неопределено`, `NULL`
+- **Global context**: built-in functions (`СтрШаблон`, `ЗначениеЗаполнено`, …)
+  and managers (`Справочники`, `Документы`, `Метаданные`, …)
+- **Editing support**: comment toggling, bracket and quote auto-closing,
+  `#Область` folding, auto-indent, and `|` continuation on Enter inside
+  multi-line strings
 
-> Don't install it alongside another 1C extension that uses the `bsl`
-> language id: they will conflict.
+## Compatibility
 
-## Development
-
-In the devenv shell:
-
-- `ext-dev` opens VS Code with the extension loaded from this folder
-- `npm test` runs the grammar tests in `test/`
-- `ext-package` builds the `.vsix`
-
-## Releasing
-
-```sh
-npm version patch      # bumps package.json and creates the vX.Y.Z tag
-git push --follow-tags
-```
-
-The tag triggers a GitHub Release with the `.vsix` attached. It is also
-published to the VS Code Marketplace and Open VSX when the `VSCE_PAT` /
-`OVSX_PAT` repository secrets are set.
+This extension registers the `bsl` language id. Don't enable it together
+with another 1C extension that uses the same id: they will conflict.
 
 ## License
 
