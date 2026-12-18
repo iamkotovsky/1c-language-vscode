@@ -42,8 +42,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "$GITHUB_REF_NAME" "$VSIX" --title "$GITHUB_REF_NAME" --generate-notes
 
-      # Marketplace publishing is switched on with the repository variable
-      # PUBLISH_MARKETPLACE=true once the trusted publisher is configured.
       - name: Publish to VS Code Marketplace
-        if: vars.PUBLISH_MARKETPLACE == 'true'
         run: npx vsce publish --packagePath "$VSIX" --oidc
