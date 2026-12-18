@@ -3,7 +3,7 @@
   "displayName": "1C:Enterprise Language (BSL)",
   "description": "Syntax highlighting for the 1C:Enterprise built-in language (BSL) and OneScript",
   "version": "0.0.1",
-  "publisher": "local-dev",
+  "publisher": "iamkotovsky",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -60,6 +60,7 @@
   },
   "devDependencies": {
     "@vscode/vsce": "^4.1.1",
+    "ovsx": "^1.5.0",
     "vscode-tmgrammar-test": "^0.1.3"
   }
 }
